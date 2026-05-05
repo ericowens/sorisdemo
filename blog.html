@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('soris:theme');
+    if (t === 'paper' || t === 'cool') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<title>Soris — Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Figtree:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1418;
+  --text: #d8c5ad;
+  --text-muted: rgba(216,197,173,0.62);
+  --text-faint: rgba(216,197,173,0.38);
+  --text-fainter: rgba(216,197,173,0.18);
+  --rule: rgba(216,197,173,0.10);
+  --rule-soft: rgba(216,197,173,0.05);
+  --ember: #bd5d3f;
+  --ember-warm: #cf6e4f;
+  --ember-soft: rgba(189,93,63,0.32);
+  --ember-glow: rgba(189,93,63,0.50);
+  --serif: 'Sorts Mill Goudy', Georgia, serif;
+  --sans: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+::selection { background: rgba(189,93,63,0.30); color: var(--text); }
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 56px;
+  background: rgba(15,20,24,0.86);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--sans);
+}
+.nav-logo {
+  display: inline-flex; align-items: center;
+  color: var(--text);
+  text-decoration: none; line-height: 0;
+  transition: opacity 0.15s ease, color 0.32s ease;
+}
+.nav-logo svg { height: 26px; width: auto; display: block; fill: currentColor; }
+.nav-logo:hover, .nav-logo:focus-visible { opacity: 0.82; outline: none; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-link {
+  font-size: 13px; color: var(--text-muted); text-decoration: none;
+  letter-spacing: 0.01em; transition: color 0.15s;
+}
+.nav-link.active { color: var(--text); }
+.nav-link:hover, .nav-link:focus-visible { color: var(--text); outline: none; }
+.nav-cta {
+  font-size: 13px; color: var(--text); text-decoration: none;
+  border: 1px solid var(--rule); padding: 7px 16px; border-radius: 2px;
+  transition: all 0.15s;
+}
+.nav-cta:hover, .nav-cta:focus-visible { border-color: var(--text-faint); outline: none; }
+.b-footer {
+  border-top: 1px solid var(--rule-soft);
+  padding: 64px 80px 48px;
+  margin-top: 96px;
+  font-family: var(--sans);
+}
+.b-footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 32px; align-items: center;
+}
+.b-footer-brand { display: flex; flex-direction: column; gap: 6px; }
+.b-footer-mark { font-family: var(--serif); font-size: 16px; color: var(--text); }
+.b-footer-tag { font-size: 12px; color: var(--text-faint); }
+.b-footer-links { display: flex; gap: 24px; }
+.b-footer-links a {
+  font-size: 12px; color: var(--text-muted); text-decoration: none;
+  letter-spacing: 0.04em; transition: color 0.15s;
+}
+.b-footer-links a:hover { color: var(--text); }
+.b-footer-fine {
+  font-size: 11px; color: var(--text-fainter);
+  letter-spacing: 0.10em; text-align: right;
+  font-family: var(--mono);
+}
+@media (max-width: 720px) {
+  .b-footer { padding: 40px 20px; }
+  .b-footer-inner { grid-template-columns: 1fr; gap: 20px; }
+  .b-footer-fine { text-align: left; }
+}
+
+main { padding-top: 64px; }
+
+/* Featured */
+.feature {
+  padding: 96px 80px 64px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.feature-eyebrow {
+  font-family: var(--mono); font-size: 11px; color: var(--ember);
+  letter-spacing: 0.20em; text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.feature-grid {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 64px; align-items: center;
+}
+.feature-art {
+  aspect-ratio: 5/4;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 30%, rgba(189,93,63,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 75% 75%, rgba(216,197,173,0.10) 0%, transparent 60%),
+    linear-gradient(135deg, #1a2128 0%, #0f1418 100%);
+  border: 1px solid var(--rule);
+  position: relative; overflow: hidden;
+}
+.feature-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.4'/></svg>");
+  mix-blend-mode: overlay; opacity: 0.4;
+}
+.feature-cat {
+  font-family: var(--mono); font-size: 11px; color: var(--ember);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.feature-title {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(34px, 3.2vw + 12px, 54px);
+  line-height: 1.08; letter-spacing: -0.018em;
+  color: var(--text); margin-bottom: 24px;
+}
+.feature-title a { color: inherit; text-decoration: none; }
+.feature-title a:hover { color: var(--ember-warm); }
+.feature-excerpt {
+  font-size: 18px; color: var(--text-muted);
+  line-height: 1.6; margin-bottom: 28px; max-width: 520px;
+}
+.feature-meta {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--text-faint); letter-spacing: 0.12em;
+  display: flex; gap: 16px;
+}
+
+/* Filter bar */
+.filters {
+  position: sticky; top: 64px; z-index: 50;
+  padding: 28px 80px;
+  background: rgba(15,20,24,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--rule-soft);
+  display: flex; gap: 28px; align-items: center;
+  flex-wrap: wrap;
+}
+.filter-label {
+  font-family: var(--mono); font-size: 11px; color: var(--text-faint);
+  letter-spacing: 0.18em; text-transform: uppercase;
+}
+.filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-pill {
+  font-family: var(--sans); font-size: 12px;
+  padding: 6px 14px; border-radius: 999px;
+  background: transparent; color: var(--text-muted);
+  border: 1px solid var(--rule);
+  cursor: pointer; transition: all 0.15s;
+  letter-spacing: 0.02em;
+}
+.filter-pill:hover { color: var(--text); border-color: var(--text-faint); }
+.filter-pill.active {
+  color: var(--text); border-color: var(--ember);
+  background: rgba(189,93,63,0.10);
+}
+
+/* Card grid */
+.grid-section { padding: 64px 80px 96px; }
+.grid {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 48px 32px;
+}
+.card {
+  display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  transition: transform 0.25s ease;
+}
+.card:hover { transform: translateY(-2px); }
+.grid:hover .card { opacity: 0.55; transition: opacity 0.22s ease; }
+.grid:hover .card:hover { opacity: 1; }
+.card-art {
+  aspect-ratio: 4/3;
+  border: 1px solid var(--rule);
+  background: linear-gradient(135deg, #161c22 0%, #0f1418 100%);
+  margin-bottom: 20px; position: relative; overflow: hidden;
+}
+.card-art::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: var(--art);
+}
+.card-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.4'/></svg>");
+  mix-blend-mode: overlay; opacity: 0.35;
+}
+.card-cat {
+  font-family: var(--mono); font-size: 10px; color: var(--ember);
+  letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 12px;
+}
+.card-title {
+  font-family: var(--serif); font-weight: 400;
+  font-size: 22px; line-height: 1.18;
+  color: var(--text); margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.card:hover .card-title { color: var(--ember-warm); }
+.card-excerpt {
+  font-size: 14px; color: var(--text-muted);
+  line-height: 1.55; margin-bottom: 16px;
+}
+.card-meta {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--text-faint); letter-spacing: 0.12em;
+  display: flex; gap: 12px; margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 640px) {
+  .feature, .grid-section { padding-left: 20px; padding-right: 20px; }
+  .filters { padding: 16px 20px; }
+  .grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo" aria-label="Soris — home">
+    <svg viewBox="0 0 487.06 187.48" role="img" aria-hidden="true" focusable="false">
+      <path d="M221.23,124.64c-2.73,0-5.2-.32-7.42-.95-2.22-.63-4.14-1.5-5.77-2.59-1.63-1.1-2.99-2.33-4.06-3.69-1.07-1.36-1.83-2.8-2.27-4.31l6.94-2.27c.73,2,2.12,3.73,4.17,5.19,2.05,1.46,4.56,2.22,7.53,2.27,3.61,0,6.44-.72,8.52-2.16,2.07-1.44,3.11-3.35,3.11-5.74,0-2.19-.9-3.98-2.7-5.37-1.8-1.39-4.19-2.45-7.16-3.18l-5.92-1.54c-2.34-.63-4.47-1.53-6.4-2.7-1.93-1.17-3.45-2.66-4.57-4.46-1.12-1.8-1.68-3.97-1.68-6.51,0-4.68,1.52-8.33,4.57-10.96,3.04-2.63,7.44-3.95,13.19-3.95,3.31,0,6.19.52,8.63,1.57,2.44,1.05,4.45,2.42,6.03,4.13,1.58,1.71,2.72,3.58,3.4,5.63l-6.94,2.34c-.83-2.19-2.24-3.96-4.24-5.3-2-1.34-4.46-2.01-7.38-2.01-3.07,0-5.49.73-7.27,2.19-1.78,1.46-2.67,3.46-2.67,5.99,0,2.15.69,3.79,2.08,4.93,1.39,1.15,3.25,2.01,5.59,2.6l5.92,1.46c4.78,1.17,8.47,3.11,11.07,5.81,2.61,2.7,3.91,5.67,3.91,8.88,0,2.78-.69,5.28-2.08,7.49-1.39,2.22-3.44,3.97-6.14,5.26-2.7,1.29-6.03,1.94-9.98,1.94Z"/>
+      <path d="M282.56,124.64c-4.97,0-9.38-1.12-13.23-3.36-3.85-2.24-6.86-5.36-9.03-9.36-2.17-4-3.25-8.58-3.25-13.74s1.08-9.73,3.25-13.71c2.17-3.97,5.15-7.09,8.95-9.36,3.8-2.27,8.19-3.4,13.16-3.4s9.36,1.13,13.16,3.4c3.8,2.27,6.77,5.38,8.92,9.36,2.14,3.97,3.22,8.54,3.22,13.71s-1.07,9.75-3.22,13.74c-2.15,4-5.11,7.12-8.88,9.36-3.78,2.24-8.13,3.36-13.05,3.36ZM282.56,118.06c3.51,0,6.6-.85,9.28-2.56,2.68-1.71,4.78-4.04,6.29-7.02,1.51-2.97,2.27-6.41,2.27-10.31s-.77-7.27-2.3-10.27c-1.54-3-3.66-5.35-6.36-7.05-2.7-1.71-5.81-2.56-9.32-2.56s-6.63.85-9.36,2.56c-2.73,1.71-4.86,4.06-6.4,7.05-1.54,3-2.3,6.42-2.3,10.27s.78,7.33,2.34,10.31c1.56,2.97,3.72,5.31,6.47,7.02,2.75,1.71,5.88,2.56,9.39,2.56Z"/>
+      <path d="M328.32,123.76v-51.17h17.25c3.41,0,6.42.67,9.03,2.01,2.61,1.34,4.65,3.19,6.14,5.56,1.49,2.36,2.23,5.11,2.23,8.22s-.79,5.8-2.38,8.19c-1.58,2.39-3.74,4.25-6.47,5.59-2.73,1.34-5.8,2.01-9.21,2.01h-9.43v19.59h-7.16ZM335.48,97.6h10.75c1.75,0,3.33-.4,4.71-1.21,1.39-.8,2.51-1.9,3.36-3.29.85-1.39,1.28-2.96,1.28-4.71,0-2.73-.95-4.95-2.85-6.65-1.9-1.71-4.36-2.56-7.38-2.56h-9.87v18.42ZM356.9,123.76l-12.13-20.91,5.7-3.8,14.55,24.71h-8.11Z"/>
+      <path d="M385.41,123.76v-51.17h7.16v51.17h-7.16Z"/>
+      <path d="M433.07,124.64c-2.73,0-5.2-.32-7.42-.95-2.22-.63-4.14-1.5-5.77-2.59-1.63-1.1-2.99-2.33-4.06-3.69-1.07-1.36-1.83-2.8-2.27-4.31l6.94-2.27c.73,2,2.12,3.73,4.17,5.19,2.05,1.46,4.56,2.22,7.53,2.27,3.61,0,6.44-.72,8.52-2.16,2.07-1.44,3.11-3.35,3.11-5.74,0-2.19-.9-3.98-2.7-5.37-1.8-1.39-4.19-2.45-7.16-3.18l-5.92-1.54c-2.34-.63-4.47-1.53-6.4-2.7-1.93-1.17-3.45-2.66-4.57-4.46-1.12-1.8-1.68-3.97-1.68-6.51,0-4.68,1.52-8.33,4.57-10.96,3.04-2.63,7.44-3.95,13.19-3.95,3.31,0,6.19.52,8.63,1.57,2.44,1.05,4.45,2.42,6.03,4.13,1.58,1.71,2.72,3.58,3.4,5.63l-6.94,2.34c-.83-2.19-2.24-3.96-4.24-5.3-2-1.34-4.46-2.01-7.38-2.01-3.07,0-5.5.73-7.27,2.19-1.78,1.46-2.67,3.46-2.67,5.99,0,2.15.69,3.79,2.08,4.93,1.39,1.15,3.25,2.01,5.59,2.6l5.92,1.46c4.78,1.17,8.47,3.11,11.07,5.81,2.61,2.7,3.91,5.67,3.91,8.88,0,2.78-.69,5.28-2.08,7.49-1.39,2.22-3.44,3.97-6.14,5.26-2.7,1.29-6.03,1.94-9.98,1.94Z"/>
+      <path d="M138.95,88.1c-3.25-2.41-7.91-1.41-9.94,2.09-4.22,7.27-11.41,17.63-18.09,24.31-19.58,19.58-42.97,28.17-63.43,28.05-1.05-.06-2.03,2.05-1.11,2.97,26.35,26.35,69.03,26.16,95.38-.19,10.93-10.93,15.24-18.93,16.54-27.5.07-.44.1-.88.08-1.32-.44-7.18-9.19-20.81-19.42-28.41Z"/>
+      <path d="M36.76,132.41c-5.01-3.96-11.13-19.78-11.13-35.41,0-37.47,30.38-67.85,67.85-67.85,1.31,0,1.48,1.31,1.26,2.03-.98,1.79-2.25,2.84-2.98,3.71-7.46,8.82-22.7,34.45-22.7,58.81,0,9.81,2.26,22.95,4.65,31.78,1.16,4.3-1.54,8.66-5.9,9.56-16.37,3.37-26.72.81-31.06-2.62Z"/>
+      <path d="M78.48,65.83c-1.5,3.68,1.39,7.68,5.34,7.32,3.39-.32,6.71-.47,9.59-.47,26.02,0,49.69,10,65.06,25.14,1.13,1.12,3.05.32,3.05-1.27,0-.01,0-.03,0-.04,0-34.11-28.22-62.06-52.01-64.74-6.16.1-22.91,14.14-31.04,34.06Z"/>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-link">About</a>
+    <a href="approach.html" class="nav-link">Approach</a>
+    <a href="careers.html" class="nav-link">Careers</a>
+    <a href="blog.html" class="nav-link active">Blog</a>
+    <a href="#" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+<main>
+  <section class="feature">
+  <div class="feature-eyebrow">Featured · April 22, 2026</div>
+  <div class="feature-grid">
+    <div class="feature-art" aria-hidden="true"></div>
+    <div class="feature-body">
+      <div class="feature-cat">Research</div>
+      <h1 class="feature-title"><a href="#vertical-integration">On vertical integration in regulated industries</a></h1>
+      <p class="feature-excerpt">Why thin AI wrappers stall at compliance and what it takes to own the entire claim path — from intake to adjudication to payment.</p>
+      <div class="feature-meta">
+        <span>Adly Thebaud</span>
+        <span>·</span>
+        <span>12 min read</span>
+      </div>
+    </div>
+  </div>
+</section>
+  <section class="filters">
+  <span class="filter-label">Filter</span>
+  <div class="filter-pills"><button class="filter-pill active">All</button><button class="filter-pill">Research</button><button class="filter-pill">Announcements</button><button class="filter-pill">Stack</button><button class="filter-pill">Notes</button></div>
+</section>
+  <section class="grid-section">
+  <div class="grid">
+    <a href="#series-a" class="card" style="--art: radial-gradient(ellipse 70% 50% at 30% 30%, rgba(189,93,63,0.20) 0%, transparent 60%);">
+  <div class="card-art" aria-hidden="true"></div>
+  <div class="card-cat">Announcements</div>
+  <h2 class="card-title">Series A: $32M to build the first AI-native insurer</h2>
+  <p class="card-excerpt">Led by Founders Fund with participation from Khosla, Conviction, and a syndicate of healthcare operators. The capital, the conviction, and what we owe back.</p>
+  <div class="card-meta">
+    <span>April 14, 2026</span>
+    <span>·</span>
+    <span>6 min read</span>
+  </div>
+</a><a href="#adjudication-engine" class="card" style="--art: radial-gradient(ellipse 60% 40% at 70% 50%, rgba(216,197,173,0.14) 0%, transparent 65%);">
+  <div class="card-art" aria-hidden="true"></div>
+  <div class="card-cat">Stack</div>
+  <h2 class="card-title">How Soris's adjudication engine learns from every claim</h2>
+  <p class="card-excerpt">A look inside the loop that turns each adjudicated claim into supervision for the next. Includes the architecture, the failure modes we hit, and the boring parts that mattered most.</p>
+  <div class="card-meta">
+    <span>April 02, 2026</span>
+    <span>·</span>
+    <span>18 min read</span>
+  </div>
+</a><a href="#what-actuaries-told-us" class="card" style="--art: linear-gradient(110deg, rgba(189,93,63,0.18) 0%, transparent 70%);">
+  <div class="card-art" aria-hidden="true"></div>
+  <div class="card-cat">Notes</div>
+  <h2 class="card-title">What 40 actuaries told us about the work nobody automates</h2>
+  <p class="card-excerpt">Field notes from a quarter of conversations across carriers, consultancies, and TPAs. The pattern was clearer than we expected.</p>
+  <div class="card-meta">
+    <span>March 24, 2026</span>
+    <span>·</span>
+    <span>9 min read</span>
+  </div>
+</a><a href="#broker-tooling" class="card" style="--art: radial-gradient(circle at 50% 80%, rgba(216,197,173,0.10) 0%, transparent 60%);">
+  <div class="card-art" aria-hidden="true"></div>
+  <div class="card-cat">Stack</div>
+  <h2 class="card-title">Building broker tooling that brokers actually open on Mondays</h2>
+  <p class="card-excerpt">Renewals season is brutal. We rebuilt the broker workspace around it — and the metric that mattered wasn't NPS, it was how many tabs we replaced.</p>
+  <div class="card-meta">
+    <span>March 11, 2026</span>
+    <span>·</span>
+    <span>11 min read</span>
+  </div>
+</a><a href="#trust-loop" class="card" style="--art: radial-gradient(ellipse at 20% 70%, rgba(189,93,63,0.16) 0%, transparent 55%);">
+  <div class="card-art" aria-hidden="true"></div>
+  <div class="card-cat">Research</div>
+  <h2 class="card-title">The trust loop: how we ship AI decisions a regulator will sign off on</h2>
+  <p class="card-excerpt">Three years of regulator conversations distilled into one operating principle: every automated decision must produce an artifact a human auditor can trace back to a rule.</p>
+  <div class="card-meta">
+    <span>February 28, 2026</span>
+    <span>·</span>
+    <span>14 min read</span>
+  </div>
+</a><a href="#hiring-bar" class="card" style="--art: linear-gradient(45deg, rgba(216,197,173,0.08) 0%, rgba(189,93,63,0.10) 100%);">
+  <div class="card-art" aria-hidden="true"></div>
+  <div class="card-cat">Announcements</div>
+  <h2 class="card-title">Why we kept the hiring bar high through 2025</h2>
+  <p class="card-excerpt">We turned down five term sheets and grew the team by eleven. Here's what we optimised for and what we'd do differently.</p>
+  <div class="card-meta">
+    <span>February 12, 2026</span>
+    <span>·</span>
+    <span>7 min read</span>
+  </div>
+</a><a href="#design-system" class="card" style="--art: radial-gradient(ellipse 80% 60% at 60% 30%, rgba(216,197,173,0.12) 0%, transparent 70%);">
+  <div class="card-art" aria-hidden="true"></div>
+  <div class="card-cat">Stack</div>
+  <h2 class="card-title">Designing for five portals on one substrate</h2>
+  <p class="card-excerpt">Broker, employer, member, provider, admin. Five audiences, one codebase, one design language. The rules we wrote for ourselves and the ones we broke.</p>
+  <div class="card-meta">
+    <span>January 30, 2026</span>
+    <span>·</span>
+    <span>10 min read</span>
+  </div>
+</a>
+  </div>
+</section>
+</main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-brand">
+      <span class="b-footer-mark">Soris</span>
+      <span class="b-footer-tag">An AI-native insurer. Built in San Francisco.</span>
+    </div>
+    <div class="b-footer-links">
+      <a href="approach.html">Approach</a>
+      <a href="about.html">About</a>
+      <a href="careers.html">Careers</a>
+      <a href="about.html">Blog</a>
+    </div>
+    <div class="b-footer-fine">© 2026 Soris, Inc.</div>
+  </div>
+</footer>
+<script src="../shared/depth.js" defer></script>
+<script src="../shared/theme.js" defer></script>
+</body>
+</html>

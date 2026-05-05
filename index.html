@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('soris:theme');
+    if (t === 'paper' || t === 'cool') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<title>Soris — Direction A: The Spine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Figtree:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root {
+  --bg: #0f1418;
+  --text: #d8c5ad;
+  --text-muted: rgba(216,197,173,0.58);
+  --text-faint: rgba(216,197,173,0.32);
+  --text-fainter: rgba(216,197,173,0.16);
+  --rule: rgba(216,197,173,0.10);
+  --rule-soft: rgba(216,197,173,0.05);
+  --ember: #bd5d3f;
+  --ember-warm: #cf6e4f;
+  --ember-soft: rgba(189,93,63,0.32);
+  --serif: 'Sorts Mill Goudy', Georgia, serif;
+  --sans: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ── Skip link ── */
+.skip {
+  position: absolute; top: -40px; left: 8px;
+  background: var(--ember); color: var(--text);
+  padding: 8px 16px; text-decoration: none;
+  font-family: var(--sans); font-size: 12px;
+  z-index: 1000;
+}
+.skip:focus { top: 8px; }
+
+/* ── Nav ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 56px;
+  background: rgba(15,20,24,0.86);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--sans);
+}
+.nav-logo {
+  display: inline-flex; align-items: center;
+  color: var(--text);
+  text-decoration: none; line-height: 0;
+  transition: opacity 0.15s ease, color 0.32s ease;
+}
+.nav-logo svg { height: 26px; width: auto; display: block; fill: currentColor; }
+.nav-logo:hover, .nav-logo:focus-visible { opacity: 0.82; outline: none; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-link {
+  font-size: 13px; color: var(--text-muted); text-decoration: none;
+  letter-spacing: 0.01em; transition: color 0.15s;
+}
+.nav-link.active { color: var(--text); }
+.nav-link:hover, .nav-link:focus-visible { color: var(--text); outline: none; }
+.nav-cta {
+  font-size: 13px; color: var(--text); text-decoration: none;
+  border: 1px solid var(--rule); padding: 7px 16px; border-radius: 2px;
+  transition: all 0.15s;
+}
+.nav-cta:hover, .nav-cta:focus-visible { border-color: var(--text-faint); outline: none; }
+
+
+/* ── Hero ─────────────────────────────────────────────────────── */
+.hero {
+  min-height: calc(100vh - 64px);
+  display: flex; align-items: flex-end;
+  padding: 120px 80px;
+  border-bottom: 1px solid var(--rule-soft);
+  overflow: hidden; position: relative;
+}
+.hero-canvas { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hero-glow {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(ellipse 70% 50% at 78% 80%, rgba(216,197,173,0.025) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 30% at 12% 30%, rgba(61,71,81,0.08) 0%, transparent 70%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 880px; }
+.hero-meta {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--text-faint); margin-bottom: 56px;
+  display: flex; gap: 28px; align-items: center;
+}
+.hero-meta-pulse {
+  display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--ember); margin-right: 10px;
+  box-shadow: 0 0 10px rgba(189,93,63,0.55);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.18); }
+}
+.hero h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(40px, 4.5vw + 22px, 88px);
+  color: var(--text); line-height: 1.04; margin-bottom: 44px;
+  letter-spacing: -0.018em; max-width: min(1400px, 100%);
+}
+.hero-sub {
+  font-family: var(--sans); font-size: 22px;
+  color: var(--text-muted); line-height: 1.55;
+  max-width: 620px; margin-bottom: 56px;
+}
+.hero-ctas { display: flex; gap: 36px; align-items: center; }
+.cta-text {
+  font-size: 14px; color: var(--text); text-decoration: none;
+  border-bottom: 1px solid var(--text-fainter); padding-bottom: 3px;
+  transition: all 0.15s; letter-spacing: 0.02em;
+}
+.cta-text:hover, .cta-text:focus-visible { border-color: var(--text); outline: none; }
+.cta-text.accent { color: var(--ember); border-color: var(--ember-soft); }
+.cta-text.accent:hover, .cta-text.accent:focus-visible { color: var(--ember-warm); border-color: var(--ember); }
+
+/* ── Sections (shared) ───────────────────────────────────────── */
+section { padding: 160px 80px; position: relative; }
+.eyebrow {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--text-faint); display: block;
+  margin-bottom: 48px; font-weight: 500;
+}
+
+/* ── Mission ─────────────────────────────────────────────────── */
+.mission { border-bottom: 1px solid var(--rule-soft); }
+.mission h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(28px, 3vw + 18px, 64px);
+  color: var(--text); line-height: 1.06;
+  margin-bottom: 80px; letter-spacing: -0.012em;
+  max-width: min(1080px, 100%);
+}
+.mission-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.mission-cols p {
+  font-family: var(--sans); font-size: 18px;
+  line-height: 1.74; color: var(--text-muted);
+}
+
+/* ── What we believe ─────────────────────────────────────────── */
+.believe { border-bottom: 1px solid var(--rule-soft); position: relative; overflow: hidden; }
+.believe h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(28px, 3vw + 18px, 64px);
+  color: var(--text); line-height: 1.06;
+  margin-bottom: 96px; letter-spacing: -0.012em;
+  max-width: min(1080px, 100%); position: relative; z-index: 1;
+}
+.principles { display: flex; flex-direction: column; gap: 120px; position: relative; z-index: 1; }
+.principle {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 320px);
+  gap: 64px; align-items: start;
+  position: relative;
+}
+.principle-num {
+  grid-column: 2; grid-row: 1;
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(160px, 18vw, 320px);
+  line-height: 0.86; letter-spacing: -0.04em;
+  color: var(--ghost-num);
+  display: block; pointer-events: none; user-select: none;
+  margin-top: -24px; text-align: right;
+}
+.principle > div { grid-column: 1; grid-row: 1; }
+.principle h3 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(26px, 2vw + 12px, 38px);
+  letter-spacing: -0.012em; color: var(--text);
+  margin-bottom: 24px; line-height: 1.16;
+}
+.principle p {
+  font-family: var(--sans); font-size: 18px;
+  line-height: 1.74; color: var(--text-muted);
+  max-width: 640px;
+}
+
+/* ── Careers callout ──────────────────────────────────────── */
+.careers {
+  position: relative;
+  background: linear-gradient(180deg, transparent 0%, rgba(189,93,63,0.025) 100%);
+}
+.careers::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(189,93,63,0.04), transparent 70%);
+  pointer-events: none;
+}
+.careers-inner { max-width: 820px; position: relative; }
+.careers h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(36px, 3.5vw + 14px, 64px);
+  line-height: 1.06; color: var(--text);
+  letter-spacing: -0.014em; margin-bottom: 36px;
+}
+.careers p {
+  font-family: var(--sans); font-size: 19px;
+  line-height: 1.65; color: var(--text-muted);
+  margin-bottom: 56px; max-width: 660px;
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+footer {
+  padding: 80px 80px 56px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px; max-width: 1280px; margin: 0 auto;
+  font-family: var(--sans); font-size: 12px; color: var(--text-faint);
+  border-top: 1px solid var(--rule-soft);
+}
+footer .label {
+  display: block; font-size: 10px;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text-fainter); margin-bottom: 12px;
+}
+footer a {
+  color: var(--text-muted); text-decoration: none;
+  display: block; margin-bottom: 6px; transition: color 0.15s;
+}
+footer a:hover { color: var(--text); }
+.footer-signature {
+  font-family: var(--serif); font-style: italic;
+  color: var(--text-muted); font-size: 14px;
+}
+
+/* ── Drift entrance — visible by default; opt-in animation via .has-drift on body */
+.drift { opacity: 1; transform: translateY(0); }
+body.has-drift .drift {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.has-drift .drift.in-view { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 1024px) {
+  section { padding: 96px 24px; }
+  .hero { padding: 96px 24px; min-height: auto; }
+  .principle { grid-template-columns: 1fr; gap: 16px; }
+  .principle-num { font-size: clamp(120px, 30vw, 200px); margin-top: 0; }
+  .mission-cols { grid-template-columns: 1fr; gap: 32px; }
+  footer { grid-template-columns: 1fr; padding: 56px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift { opacity: 1; transform: none; transition: none; }
+}
+
+</style>
+</head>
+<body data-spine="dots">
+
+<a href="#main" class="skip">Skip to content</a>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo" aria-label="Soris — home">
+    <svg viewBox="0 0 487.06 187.48" role="img" aria-hidden="true" focusable="false">
+      <path d="M221.23,124.64c-2.73,0-5.2-.32-7.42-.95-2.22-.63-4.14-1.5-5.77-2.59-1.63-1.1-2.99-2.33-4.06-3.69-1.07-1.36-1.83-2.8-2.27-4.31l6.94-2.27c.73,2,2.12,3.73,4.17,5.19,2.05,1.46,4.56,2.22,7.53,2.27,3.61,0,6.44-.72,8.52-2.16,2.07-1.44,3.11-3.35,3.11-5.74,0-2.19-.9-3.98-2.7-5.37-1.8-1.39-4.19-2.45-7.16-3.18l-5.92-1.54c-2.34-.63-4.47-1.53-6.4-2.7-1.93-1.17-3.45-2.66-4.57-4.46-1.12-1.8-1.68-3.97-1.68-6.51,0-4.68,1.52-8.33,4.57-10.96,3.04-2.63,7.44-3.95,13.19-3.95,3.31,0,6.19.52,8.63,1.57,2.44,1.05,4.45,2.42,6.03,4.13,1.58,1.71,2.72,3.58,3.4,5.63l-6.94,2.34c-.83-2.19-2.24-3.96-4.24-5.3-2-1.34-4.46-2.01-7.38-2.01-3.07,0-5.49.73-7.27,2.19-1.78,1.46-2.67,3.46-2.67,5.99,0,2.15.69,3.79,2.08,4.93,1.39,1.15,3.25,2.01,5.59,2.6l5.92,1.46c4.78,1.17,8.47,3.11,11.07,5.81,2.61,2.7,3.91,5.67,3.91,8.88,0,2.78-.69,5.28-2.08,7.49-1.39,2.22-3.44,3.97-6.14,5.26-2.7,1.29-6.03,1.94-9.98,1.94Z"/>
+      <path d="M282.56,124.64c-4.97,0-9.38-1.12-13.23-3.36-3.85-2.24-6.86-5.36-9.03-9.36-2.17-4-3.25-8.58-3.25-13.74s1.08-9.73,3.25-13.71c2.17-3.97,5.15-7.09,8.95-9.36,3.8-2.27,8.19-3.4,13.16-3.4s9.36,1.13,13.16,3.4c3.8,2.27,6.77,5.38,8.92,9.36,2.14,3.97,3.22,8.54,3.22,13.71s-1.07,9.75-3.22,13.74c-2.15,4-5.11,7.12-8.88,9.36-3.78,2.24-8.13,3.36-13.05,3.36ZM282.56,118.06c3.51,0,6.6-.85,9.28-2.56,2.68-1.71,4.78-4.04,6.29-7.02,1.51-2.97,2.27-6.41,2.27-10.31s-.77-7.27-2.3-10.27c-1.54-3-3.66-5.35-6.36-7.05-2.7-1.71-5.81-2.56-9.32-2.56s-6.63.85-9.36,2.56c-2.73,1.71-4.86,4.06-6.4,7.05-1.54,3-2.3,6.42-2.3,10.27s.78,7.33,2.34,10.31c1.56,2.97,3.72,5.31,6.47,7.02,2.75,1.71,5.88,2.56,9.39,2.56Z"/>
+      <path d="M328.32,123.76v-51.17h17.25c3.41,0,6.42.67,9.03,2.01,2.61,1.34,4.65,3.19,6.14,5.56,1.49,2.36,2.23,5.11,2.23,8.22s-.79,5.8-2.38,8.19c-1.58,2.39-3.74,4.25-6.47,5.59-2.73,1.34-5.8,2.01-9.21,2.01h-9.43v19.59h-7.16ZM335.48,97.6h10.75c1.75,0,3.33-.4,4.71-1.21,1.39-.8,2.51-1.9,3.36-3.29.85-1.39,1.28-2.96,1.28-4.71,0-2.73-.95-4.95-2.85-6.65-1.9-1.71-4.36-2.56-7.38-2.56h-9.87v18.42ZM356.9,123.76l-12.13-20.91,5.7-3.8,14.55,24.71h-8.11Z"/>
+      <path d="M385.41,123.76v-51.17h7.16v51.17h-7.16Z"/>
+      <path d="M433.07,124.64c-2.73,0-5.2-.32-7.42-.95-2.22-.63-4.14-1.5-5.77-2.59-1.63-1.1-2.99-2.33-4.06-3.69-1.07-1.36-1.83-2.8-2.27-4.31l6.94-2.27c.73,2,2.12,3.73,4.17,5.19,2.05,1.46,4.56,2.22,7.53,2.27,3.61,0,6.44-.72,8.52-2.16,2.07-1.44,3.11-3.35,3.11-5.74,0-2.19-.9-3.98-2.7-5.37-1.8-1.39-4.19-2.45-7.16-3.18l-5.92-1.54c-2.34-.63-4.47-1.53-6.4-2.7-1.93-1.17-3.45-2.66-4.57-4.46-1.12-1.8-1.68-3.97-1.68-6.51,0-4.68,1.52-8.33,4.57-10.96,3.04-2.63,7.44-3.95,13.19-3.95,3.31,0,6.19.52,8.63,1.57,2.44,1.05,4.45,2.42,6.03,4.13,1.58,1.71,2.72,3.58,3.4,5.63l-6.94,2.34c-.83-2.19-2.24-3.96-4.24-5.3-2-1.34-4.46-2.01-7.38-2.01-3.07,0-5.5.73-7.27,2.19-1.78,1.46-2.67,3.46-2.67,5.99,0,2.15.69,3.79,2.08,4.93,1.39,1.15,3.25,2.01,5.59,2.6l5.92,1.46c4.78,1.17,8.47,3.11,11.07,5.81,2.61,2.7,3.91,5.67,3.91,8.88,0,2.78-.69,5.28-2.08,7.49-1.39,2.22-3.44,3.97-6.14,5.26-2.7,1.29-6.03,1.94-9.98,1.94Z"/>
+      <path d="M138.95,88.1c-3.25-2.41-7.91-1.41-9.94,2.09-4.22,7.27-11.41,17.63-18.09,24.31-19.58,19.58-42.97,28.17-63.43,28.05-1.05-.06-2.03,2.05-1.11,2.97,26.35,26.35,69.03,26.16,95.38-.19,10.93-10.93,15.24-18.93,16.54-27.5.07-.44.1-.88.08-1.32-.44-7.18-9.19-20.81-19.42-28.41Z"/>
+      <path d="M36.76,132.41c-5.01-3.96-11.13-19.78-11.13-35.41,0-37.47,30.38-67.85,67.85-67.85,1.31,0,1.48,1.31,1.26,2.03-.98,1.79-2.25,2.84-2.98,3.71-7.46,8.82-22.7,34.45-22.7,58.81,0,9.81,2.26,22.95,4.65,31.78,1.16,4.3-1.54,8.66-5.9,9.56-16.37,3.37-26.72.81-31.06-2.62Z"/>
+      <path d="M78.48,65.83c-1.5,3.68,1.39,7.68,5.34,7.32,3.39-.32,6.71-.47,9.59-.47,26.02,0,49.69,10,65.06,25.14,1.13,1.12,3.05.32,3.05-1.27,0-.01,0-.03,0-.04,0-34.11-28.22-62.06-52.01-64.74-6.16.1-22.91,14.14-31.04,34.06Z"/>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-link">About</a>
+    <a href="approach.html" class="nav-link">Approach</a>
+    <a href="careers.html" class="nav-link">Careers</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="#" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="page-layout">
+
+  <!-- Right-edge section navigation — dots only -->
+  <nav class="spine-right-dots" aria-label="Section navigation">
+    <a href="#mission" class="dot" data-section="mission" data-spine-item>
+      <span class="dot-mark"></span>
+      <span class="dot-label">01 — Mission</span>
+    </a>
+    <a href="#believe" class="dot" data-section="believe" data-spine-item>
+      <span class="dot-mark"></span>
+      <span class="dot-label">02 — What We Believe</span>
+    </a>
+    <a href="#careers" class="dot" data-section="careers" data-spine-item>
+      <span class="dot-mark"></span>
+      <span class="dot-label">03 — Careers</span>
+    </a>
+  </nav>
+
+  <main id="main" class="content">
+
+    <section class="hero" id="top">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true" data-parallax="0.12"></div>
+      <div class="hero-content">
+        <div class="hero-meta drift">
+          <span><span class="hero-meta-pulse"></span>Infrastructure for regulated industries</span>
+        </div>
+        <h1 class="drift" data-scroll-scale>Foundational products and services for human wellbeing.</h1>
+        <p class="hero-sub drift">Soris is a foundational AI company creating the infrastructure for a category of human services that has long failed the people it exists to serve. We build the full stack — so nothing stands between our AI and the people it helps.</p>
+        <div class="hero-ctas drift">
+          <a href="#mission" class="cta-text">See how we think →</a>
+          <a href="careers.html" class="cta-text accent">Join our team →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission">
+      <span class="eyebrow drift">Our mission</span>
+      <h2 class="drift">AI for the betterment of humanity.</h2>
+      <div class="mission-cols">
+        <p class="drift">One of the largest industries on Earth has operated for decades in a way that systematically underserves the people who depend on it most. Slow processes. Misaligned incentives. A system optimized for shareholders, not members.</p>
+        <p class="drift">We believe this is a solvable problem — not by adding a feature, not by building a wrapper around existing infrastructure, but by rebuilding the architecture from the ground up with agentic AI at its core. And that is what Soris is doing.</p>
+      </div>
+    </section>
+
+    <section class="believe" id="believe">
+      <span class="eyebrow drift">What we believe</span>
+      <h2 class="drift">First principles for hard problems.</h2>
+      <div class="principles">
+        <div class="principle drift">
+          <span class="principle-num" data-parallax="0.18">01</span>
+          <div>
+            <h3>Own the full stack or own nothing.</h3>
+            <p>Partial solutions produce partial results. Every layer of a system we don't control is a ceiling on how good the experience can get, and a floor on how low costs can go. We build everything — the AI, the operations engine, the member interface — so we can optimize across all of it simultaneously.</p>
+          </div>
+        </div>
+        <div class="principle drift">
+          <span class="principle-num" data-parallax="0.18">02</span>
+          <div>
+            <h3>Agentic AI changes the unit economics permanently.</h3>
+            <p>Traditional automation replaces individual tasks. Agentic AI replaces entire workflows — sensing, deciding, and acting end-to-end without human intervention at each step. The efficiency gap between a human-intensive operation and a fully agentic one isn't twenty percent. It's an order of magnitude. That gap is our moat.</p>
+          </div>
+        </div>
+        <div class="principle drift">
+          <span class="principle-num" data-parallax="0.18">03</span>
+          <div>
+            <h3>Every design decision optimizes for the person, not the margin.</h3>
+            <p>Legacy systems in our category are misaligned by design — they benefit from complexity, delay, and opacity. We invert that model entirely. Speed, transparency, and genuine value for the member aren't differentiators for us. They're the constraint every other decision is optimized against.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers" id="careers">
+      <div class="careers-inner">
+        <span class="eyebrow drift">Careers</span>
+        <h2 class="drift">We're assembling the team that will reimagine AI for good.</h2>
+        <p class="drift">Joining us means working on cutting-edge research with direct application — where your code doesn't sit in a lab, it changes lives. You'll be part of an environment that values intellectual rigor, creative rebellion, and the courage to build what others say is impossible.</p>
+        <a href="careers.html" class="cta-text accent drift">View open roles →</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <span class="label">Pages</span>
+        <a href="about.html">About</a>
+        <a href="approach.html">Approach</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <span class="label">Trust</span>
+        <a href="#">Privacy</a>
+        <a href="#">Security</a>
+        <a href="#">Compliance</a>
+      </div>
+      <div class="footer-signature">
+        Soris<br>
+        March 2026<br>
+        San Francisco, CA
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  // ─── Ambient hero canvas — restrained streams ────────────────
+  // Three slow Bézier streams. Particles drift continuously, a soft ember
+  // glow follows each particle. No narrative, just atmosphere.
+  var cv = document.getElementById('heroCanvas');
+  var hero = document.querySelector('.hero');
+  var W, H, ctx, raf, streams, particles;
+  var running = false;
+
+  function buildStreams() {
+    streams = [
+      {x0:W*0.92,y0:H*0.04,cx1:W*0.78,cy1:H*0.32,cx2:W*0.62,cy2:H*0.50,x1:W*0.46,y1:H*0.78},
+      {x0:W*1.00,y0:H*0.30,cx1:W*0.86,cy1:H*0.42,cx2:W*0.70,cy2:H*0.58,x1:W*0.55,y1:H*0.96},
+      {x0:W*0.78,y0:H*0.00,cx1:W*0.72,cy1:H*0.24,cx2:W*0.80,cy2:H*0.60,x1:W*0.58,y1:H*0.88},
+    ];
+    particles = [];
+    streams.forEach(function(s, si) {
+      // Two particles per stream, evenly spaced
+      for (var k = 0; k < 2; k++) {
+        particles.push({
+          stream: si,
+          t: k / 2 + Math.random() * 0.05,
+          speed: 0.0009 + si * 0.00006,
+          r: 1.4 + Math.random() * 0.8,
+          alpha: 0.24 + Math.random() * 0.18
+        });
+      }
+    });
+  }
+
+  function bez(s, u) {
+    var m = 1 - u;
+    return {
+      x: m*m*m*s.x0 + 3*m*m*u*s.cx1 + 3*m*u*u*s.cx2 + u*u*u*s.x1,
+      y: m*m*m*s.y0 + 3*m*m*u*s.cy1 + 3*m*u*u*s.cy2 + u*u*u*s.y1
+    };
+  }
+
+  function init() {
+    W = hero.offsetWidth;
+    H = hero.offsetHeight;
+    cv.width = W; cv.height = H;
+    ctx = cv.getContext('2d');
+    buildStreams();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // Theme-aware line color (read once per frame, supports light themes)
+    var rgb = (window.sorisLineRGB && window.sorisLineRGB()) || '216,197,173';
+    // On light themes the streams need a touch more opacity to stay visible
+    var isLight = rgb !== '216,197,173';
+    var streamAlpha = isLight ? 0.10 : 0.028;
+    // Hairline streams
+    streams.forEach(function(s) {
+      ctx.beginPath();
+      ctx.moveTo(s.x0, s.y0);
+      ctx.bezierCurveTo(s.cx1, s.cy1, s.cx2, s.cy2, s.x1, s.y1);
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + streamAlpha + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+    // Drifting particles with soft ember halo
+    particles.forEach(function(p) {
+      p.t += p.speed;
+      if (p.t > 1) p.t -= 1;
+      var pos = bez(streams[p.stream], p.t);
+      var g = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 10);
+      g.addColorStop(0, 'rgba(' + rgb + ',' + (p.alpha * 0.55) + ')');
+      g.addColorStop(1, 'rgba(' + rgb + ',0)');
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 10, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + rgb + ',' + p.alpha + ')';
+      ctx.fill();
+    });
+    raf = requestAnimationFrame(draw);
+  }
+
+  function start() { if (!running) { running = true; draw(); } }
+  function stop()  { running = false; cancelAnimationFrame(raf); }
+
+  // Honor reduced motion: paint one still frame, no rAF loop
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  init();
+  if (reduce) {
+    // Still frame: just the streams + particles at t=current, no animation
+    draw(); cancelAnimationFrame(raf);
+  } else {
+    // Pause when offscreen for perf
+    var heroObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) start(); else stop(); });
+    }, { threshold: 0.05 });
+    heroObserver.observe(hero);
+  }
+  window.addEventListener('resize', function() {
+    stop();
+    init();
+    if (reduce) draw(); else start();
+  });
+
+  // ─── Spine scrollspy now handled by spine-toggle script (bottom of body) ─
+
+  // ─── Drift entrance ─────────────────────────────────────────
+  var driftObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        driftObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.drift').forEach(function(el, i) {
+    el.style.transitionDelay = Math.min(i * 0.04, 0.32) + 's';
+    driftObserver.observe(el);
+  });
+  // Reveal hero immediately
+  setTimeout(function() {
+    document.querySelectorAll('.hero .drift').forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }, 60);
+
+})();
+</script>
+<script src="../shared/depth.js" defer></script>
+<script src="../shared/theme.js" defer></script>
+<script>
+(function () {
+  // Right-edge dots: scrollspy only. Variant toggle has been removed —
+  // dots are the only spine layout.
+  var ids = ['mission', 'believe', 'careers'];
+  var dotsItems = document.querySelectorAll('.spine-right-dots [data-spine-item]');
+
+  function applyActive(idx) {
+    dotsItems.forEach(function (it, i) {
+      var on = (i === idx);
+      it.classList.toggle('active', on);
+      if (on) it.setAttribute('aria-current', 'true');
+      else it.removeAttribute('aria-current');
+    });
+  }
+  function computeActive() {
+    var sy = window.scrollY, active = -1;
+    ids.forEach(function (id, i) {
+      var el = document.getElementById(id);
+      if (el && el.offsetTop <= sy + window.innerHeight * 0.4) active = i;
+    });
+    return active;
+  }
+
+  var t = false;
+  window.addEventListener('scroll', function () {
+    if (!t) { requestAnimationFrame(function () { applyActive(computeActive()); t = false; }); t = true; }
+  }, { passive: true });
+  applyActive(computeActive());
+})();
+</script>
+<script>
+// Nav: scroll-aware. Style variant toggle has been removed —
+// "Scroll" is the only nav behavior.
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  function updateScrolled() {
+    if (window.scrollY > 24) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', updateScrolled, { passive: true });
+  updateScrolled();
+})();
+</script>
+
+<script>
+/* ── Parallax — drift elements relative to viewport center ─────
+   Any element with [data-parallax="<rate>"] gets a transform
+   based on its distance from viewport center. A rate of 0.18
+   means the element drifts 18% slower than the page scroll,
+   creating a subtle depth effect.
+   Honors prefers-reduced-motion. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = Array.prototype.slice.call(
+    document.querySelectorAll('[data-parallax]')
+  );
+  if (!els.length) return;
+
+  // Cache rate per element to avoid repeated parseFloat
+  els.forEach(function (el) {
+    el._pRate = parseFloat(el.dataset.parallax) || 0.2;
+    el.style.willChange = 'transform';
+  });
+
+  var ticking = false;
+  function update() {
+    var vh = window.innerHeight;
+    var center = vh / 2;
+    els.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      var elCenter = rect.top + rect.height / 2;
+      // Distance from viewport center (signed). When element is at
+      // viewport center, distance = 0 → no offset. As element scrolls
+      // further from center, offset grows.
+      var distance = elCenter - center;
+      var offset = -distance * el._pRate;
+      el.style.transform = 'translate3d(0,' + offset.toFixed(2) + 'px,0)';
+    });
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+</body>
+</html>

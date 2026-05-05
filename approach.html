@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('soris:theme');
+    if (t === 'paper' || t === 'cool') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<title>Soris — Approach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Figtree:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0f1418; --text: #d8c5ad;
+  --text-muted: rgba(216,197,173,0.62);
+  --text-faint: rgba(216,197,173,0.36);
+  --text-fainter: rgba(216,197,173,0.16);
+  --rule: rgba(216,197,173,0.10);
+  --rule-soft: rgba(216,197,173,0.05);
+  --ember: #bd5d3f; --ember-warm: #cf6e4f;
+  --ember-soft: rgba(189,93,63,0.32);
+  --ember-glow: rgba(189,93,63,0.50);
+  --serif: 'Sorts Mill Goudy', Georgia, serif;
+  --sans: 'Figtree', -apple-system, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+::selection { background: rgba(189,93,63,0.30); color: var(--text); }
+
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 56px;
+  background: rgba(15,20,24,0.86);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--sans);
+}
+.nav-logo {
+  display: inline-flex; align-items: center;
+  color: var(--text);
+  text-decoration: none; line-height: 0;
+  transition: opacity 0.15s ease, color 0.32s ease;
+}
+.nav-logo svg { height: 26px; width: auto; display: block; fill: currentColor; }
+.nav-logo:hover, .nav-logo:focus-visible { opacity: 0.82; outline: none; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-link {
+  font-size: 13px; color: var(--text-muted); text-decoration: none;
+  letter-spacing: 0.01em; transition: color 0.15s;
+}
+.nav-link.active { color: var(--text); }
+.nav-link:hover, .nav-link:focus-visible { color: var(--text); outline: none; }
+.nav-cta {
+  font-size: 13px; color: var(--text); text-decoration: none;
+  border: 1px solid var(--rule); padding: 7px 16px; border-radius: 2px;
+  transition: all 0.15s;
+}
+.nav-cta:hover, .nav-cta:focus-visible { border-color: var(--text-faint); outline: none; }
+
+@media (max-width: 1024px) {
+  footer { grid-template-columns: 1fr; padding: 56px 24px; }
+}
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  [class*="hero-"] { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+main { padding-top: 64px; }
+.hero {
+  max-width: 1280px; margin: 0 auto;
+  padding: 200px 80px 144px;
+  border-bottom: 1px solid var(--rule-soft);
+  position: relative; overflow: hidden;
+}
+.hero .eyebrow {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--ember); letter-spacing: 0.20em; text-transform: uppercase;
+  margin-bottom: 48px; display: block;
+  position: relative; z-index: 2;
+  animation: hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 120ms;
+}
+.hero h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(64px, 7vw + 18px, 144px);
+  line-height: 0.96; letter-spacing: -0.024em;
+  color: var(--text); max-width: 1200px;
+  position: relative; z-index: 2;
+  animation: hero-rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 220ms;
+}
+.hero h1 em { font-style: italic; color: var(--ember-warm); }
+.hero .dek {
+  font-family: var(--sans); font-size: clamp(18px, 0.6vw + 12px, 22px);
+  line-height: 1.55; color: var(--text-muted);
+  max-width: 660px; margin-top: 56px;
+  position: relative; z-index: 2;
+  animation: hero-rise 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 460ms;
+}
+
+/* ── Scaffold: 6 vertical hairlines on the right of hero ─────── */
+.scaffold {
+  position: absolute; top: 0; right: 0;
+  width: 22%; height: 100%;
+  pointer-events: none; z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: stretch;
+  padding: 80px 80px 80px 0;
+  opacity: 1;
+  transition: opacity 2400ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+.scaffold.is-faded { opacity: 0.55; }
+.rule {
+  position: relative;
+  width: 1px;
+  background: rgba(216,197,173,0.09);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 1800ms cubic-bezier(0.45, 0, 0.55, 1);
+  margin: 0 auto;
+}
+.rule::after {
+  content: ''; position: absolute;
+  left: 50%; bottom: 0;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ember); box-shadow: 0 0 10px var(--ember-glow);
+  transform: translate(-50%, 50%) scale(0); opacity: 0;
+  transition:
+    transform 700ms cubic-bezier(0.45, 0, 0.55, 1),
+    opacity 700ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+.scaffold.is-lit .rule { transform: scaleY(1); }
+.scaffold.is-lit .rule::after { transform: translate(-50%, 50%) scale(1); opacity: 1; }
+.scaffold.is-lit .rule:nth-child(1) { transition-delay: 0ms; }
+.scaffold.is-lit .rule:nth-child(2) { transition-delay: 400ms; }
+.scaffold.is-lit .rule:nth-child(3) { transition-delay: 800ms; }
+.scaffold.is-lit .rule:nth-child(4) { transition-delay: 1200ms; }
+.scaffold.is-lit .rule:nth-child(5) { transition-delay: 1600ms; }
+.scaffold.is-lit .rule:nth-child(6) { transition-delay: 2000ms; }
+.scaffold.is-lit .rule:nth-child(1)::after { transition-delay: 1800ms; }
+.scaffold.is-lit .rule:nth-child(2)::after { transition-delay: 2200ms; }
+.scaffold.is-lit .rule:nth-child(3)::after { transition-delay: 2600ms; }
+.scaffold.is-lit .rule:nth-child(4)::after { transition-delay: 3000ms; }
+.scaffold.is-lit .rule:nth-child(5)::after { transition-delay: 3400ms; }
+.scaffold.is-lit .rule:nth-child(6)::after { transition-delay: 3800ms; }
+
+@media (max-width: 1024px) { .scaffold { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .scaffold { opacity: 0.55; }
+  .rule { transform: scaleY(1) !important; transition: none !important; }
+  .rule::after { transform: translate(-50%, 50%) scale(1) !important; opacity: 1 !important; transition: none !important; }
+}
+
+.section {
+  max-width: 1280px; margin: 0 auto;
+  padding: 144px 80px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.section-num {
+  font-family: var(--mono); font-size: 13px;
+  color: var(--ember); letter-spacing: 0.18em;
+  display: block; margin-bottom: 40px;
+}
+.section h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(48px, 5vw + 14px, 96px);
+  line-height: 1.04; letter-spacing: -0.022em;
+  color: var(--text); margin-bottom: 56px; max-width: 1100px;
+}
+.section h2 em { font-style: italic; color: var(--ember-warm); }
+.section p {
+  font-family: var(--sans); font-size: clamp(18px, 0.6vw + 13px, 22px);
+  line-height: 1.65; color: var(--text-muted);
+  max-width: 760px;
+}
+
+.pull-quote {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(28px, 2.6vw + 12px, 56px);
+  line-height: 1.18; letter-spacing: -0.014em;
+  color: var(--ember-warm);
+  max-width: 1080px; margin: 80px 0 0;
+  border-left: 1px solid var(--ember-soft);
+  padding-left: 48px;
+}
+
+.closing {
+  max-width: 1280px; margin: 0 auto;
+  padding: 144px 80px;
+}
+.closing h2 {
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: clamp(36px, 3vw + 14px, 64px);
+  line-height: 1.14; color: var(--text);
+  margin-bottom: 48px; max-width: 880px;
+}
+.closing a {
+  font-family: var(--sans); font-size: 14px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--text); background: var(--ember);
+  padding: 14px 32px; text-decoration: none;
+  border-radius: 2px;
+  display: inline-block; transition: background 0.15s;
+}
+.closing a:hover { background: var(--ember-warm); }
+@media (max-width: 1024px) {
+  .hero { padding: 120px 24px 96px; }
+  .section { padding: 96px 24px; }
+  .pull-quote { padding-left: 24px; }
+  .closing { padding: 96px 24px; }
+}
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo" aria-label="Soris — home">
+    <svg viewBox="0 0 487.06 187.48" role="img" aria-hidden="true" focusable="false">
+      <path d="M221.23,124.64c-2.73,0-5.2-.32-7.42-.95-2.22-.63-4.14-1.5-5.77-2.59-1.63-1.1-2.99-2.33-4.06-3.69-1.07-1.36-1.83-2.8-2.27-4.31l6.94-2.27c.73,2,2.12,3.73,4.17,5.19,2.05,1.46,4.56,2.22,7.53,2.27,3.61,0,6.44-.72,8.52-2.16,2.07-1.44,3.11-3.35,3.11-5.74,0-2.19-.9-3.98-2.7-5.37-1.8-1.39-4.19-2.45-7.16-3.18l-5.92-1.54c-2.34-.63-4.47-1.53-6.4-2.7-1.93-1.17-3.45-2.66-4.57-4.46-1.12-1.8-1.68-3.97-1.68-6.51,0-4.68,1.52-8.33,4.57-10.96,3.04-2.63,7.44-3.95,13.19-3.95,3.31,0,6.19.52,8.63,1.57,2.44,1.05,4.45,2.42,6.03,4.13,1.58,1.71,2.72,3.58,3.4,5.63l-6.94,2.34c-.83-2.19-2.24-3.96-4.24-5.3-2-1.34-4.46-2.01-7.38-2.01-3.07,0-5.49.73-7.27,2.19-1.78,1.46-2.67,3.46-2.67,5.99,0,2.15.69,3.79,2.08,4.93,1.39,1.15,3.25,2.01,5.59,2.6l5.92,1.46c4.78,1.17,8.47,3.11,11.07,5.81,2.61,2.7,3.91,5.67,3.91,8.88,0,2.78-.69,5.28-2.08,7.49-1.39,2.22-3.44,3.97-6.14,5.26-2.7,1.29-6.03,1.94-9.98,1.94Z"/>
+      <path d="M282.56,124.64c-4.97,0-9.38-1.12-13.23-3.36-3.85-2.24-6.86-5.36-9.03-9.36-2.17-4-3.25-8.58-3.25-13.74s1.08-9.73,3.25-13.71c2.17-3.97,5.15-7.09,8.95-9.36,3.8-2.27,8.19-3.4,13.16-3.4s9.36,1.13,13.16,3.4c3.8,2.27,6.77,5.38,8.92,9.36,2.14,3.97,3.22,8.54,3.22,13.71s-1.07,9.75-3.22,13.74c-2.15,4-5.11,7.12-8.88,9.36-3.78,2.24-8.13,3.36-13.05,3.36ZM282.56,118.06c3.51,0,6.6-.85,9.28-2.56,2.68-1.71,4.78-4.04,6.29-7.02,1.51-2.97,2.27-6.41,2.27-10.31s-.77-7.27-2.3-10.27c-1.54-3-3.66-5.35-6.36-7.05-2.7-1.71-5.81-2.56-9.32-2.56s-6.63.85-9.36,2.56c-2.73,1.71-4.86,4.06-6.4,7.05-1.54,3-2.3,6.42-2.3,10.27s.78,7.33,2.34,10.31c1.56,2.97,3.72,5.31,6.47,7.02,2.75,1.71,5.88,2.56,9.39,2.56Z"/>
+      <path d="M328.32,123.76v-51.17h17.25c3.41,0,6.42.67,9.03,2.01,2.61,1.34,4.65,3.19,6.14,5.56,1.49,2.36,2.23,5.11,2.23,8.22s-.79,5.8-2.38,8.19c-1.58,2.39-3.74,4.25-6.47,5.59-2.73,1.34-5.8,2.01-9.21,2.01h-9.43v19.59h-7.16ZM335.48,97.6h10.75c1.75,0,3.33-.4,4.71-1.21,1.39-.8,2.51-1.9,3.36-3.29.85-1.39,1.28-2.96,1.28-4.71,0-2.73-.95-4.95-2.85-6.65-1.9-1.71-4.36-2.56-7.38-2.56h-9.87v18.42ZM356.9,123.76l-12.13-20.91,5.7-3.8,14.55,24.71h-8.11Z"/>
+      <path d="M385.41,123.76v-51.17h7.16v51.17h-7.16Z"/>
+      <path d="M433.07,124.64c-2.73,0-5.2-.32-7.42-.95-2.22-.63-4.14-1.5-5.77-2.59-1.63-1.1-2.99-2.33-4.06-3.69-1.07-1.36-1.83-2.8-2.27-4.31l6.94-2.27c.73,2,2.12,3.73,4.17,5.19,2.05,1.46,4.56,2.22,7.53,2.27,3.61,0,6.44-.72,8.52-2.16,2.07-1.44,3.11-3.35,3.11-5.74,0-2.19-.9-3.98-2.7-5.37-1.8-1.39-4.19-2.45-7.16-3.18l-5.92-1.54c-2.34-.63-4.47-1.53-6.4-2.7-1.93-1.17-3.45-2.66-4.57-4.46-1.12-1.8-1.68-3.97-1.68-6.51,0-4.68,1.52-8.33,4.57-10.96,3.04-2.63,7.44-3.95,13.19-3.95,3.31,0,6.19.52,8.63,1.57,2.44,1.05,4.45,2.42,6.03,4.13,1.58,1.71,2.72,3.58,3.4,5.63l-6.94,2.34c-.83-2.19-2.24-3.96-4.24-5.3-2-1.34-4.46-2.01-7.38-2.01-3.07,0-5.5.73-7.27,2.19-1.78,1.46-2.67,3.46-2.67,5.99,0,2.15.69,3.79,2.08,4.93,1.39,1.15,3.25,2.01,5.59,2.6l5.92,1.46c4.78,1.17,8.47,3.11,11.07,5.81,2.61,2.7,3.91,5.67,3.91,8.88,0,2.78-.69,5.28-2.08,7.49-1.39,2.22-3.44,3.97-6.14,5.26-2.7,1.29-6.03,1.94-9.98,1.94Z"/>
+      <path d="M138.95,88.1c-3.25-2.41-7.91-1.41-9.94,2.09-4.22,7.27-11.41,17.63-18.09,24.31-19.58,19.58-42.97,28.17-63.43,28.05-1.05-.06-2.03,2.05-1.11,2.97,26.35,26.35,69.03,26.16,95.38-.19,10.93-10.93,15.24-18.93,16.54-27.5.07-.44.1-.88.08-1.32-.44-7.18-9.19-20.81-19.42-28.41Z"/>
+      <path d="M36.76,132.41c-5.01-3.96-11.13-19.78-11.13-35.41,0-37.47,30.38-67.85,67.85-67.85,1.31,0,1.48,1.31,1.26,2.03-.98,1.79-2.25,2.84-2.98,3.71-7.46,8.82-22.7,34.45-22.7,58.81,0,9.81,2.26,22.95,4.65,31.78,1.16,4.3-1.54,8.66-5.9,9.56-16.37,3.37-26.72.81-31.06-2.62Z"/>
+      <path d="M78.48,65.83c-1.5,3.68,1.39,7.68,5.34,7.32,3.39-.32,6.71-.47,9.59-.47,26.02,0,49.69,10,65.06,25.14,1.13,1.12,3.05.32,3.05-1.27,0-.01,0-.03,0-.04,0-34.11-28.22-62.06-52.01-64.74-6.16.1-22.91,14.14-31.04,34.06Z"/>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-link">About</a>
+    <a href="approach.html" class="nav-link active">Approach</a>
+    <a href="careers.html" class="nav-link">Careers</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="#" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+<main>
+<section class="hero">
+  <span class="eyebrow">Approach · Soris</span>
+  <h1>Why the <em>model</em> matters.</h1>
+  <p class="dek">Four positions on why thin AI wrappers stall, and why a foundational AI company doesn't.</p>
+  <div class="scaffold" id="scaffold" aria-hidden="true">
+    <span class="rule"></span><span class="rule"></span><span class="rule"></span>
+    <span class="rule"></span><span class="rule"></span><span class="rule"></span>
+  </div>
+</section>
+
+<section class="section" data-reveal>
+  <span class="section-num">01 / 04</span>
+  <h2>The problem with <em>wrappers</em>.</h2>
+  <p>Every AI company currently targeting our category is selling into incumbents — workflow tools, pricing engines, chatbot layers applied to systems that remain fundamentally misaligned. This makes the existing players marginally more efficient while the consumer experience stays the same. Soris competes with the incumbents directly. We are not their vendor.</p>
+  <blockquote class="pull-quote">We are not a tool the incumbents will buy. We are the company that replaces them.</blockquote>
+</section>
+
+<section class="section" data-reveal>
+  <span class="section-num">02 / 04</span>
+  <h2>One stack. <em>No handoffs.</em></h2>
+  <p>Our AI, our operations engine, our member applications are built together, for each other. There are no third-party processors, no legacy constraints, no middlemen extracting margin at each layer. The result is a system that can resolve member needs in near-real time, at costs no incumbent can structurally replicate.</p>
+</section>
+
+<section class="section" data-reveal>
+  <span class="section-num">03 / 04</span>
+  <h2>A model that <em>compounds</em>.</h2>
+  <p>We're building domain-specific AI trained on our category from day one. Every member interaction, every resolved case, every operational decision makes the model more accurate. Scale begets advantage. Unlike a SaaS product where a competitor can replicate features, our moat is the data flywheel itself — and it widens every day we're in market before the next entrant.</p>
+  <blockquote class="pull-quote">Our moat isn't a feature. It's the rate at which we get smarter.</blockquote>
+</section>
+
+<section class="section" data-reveal>
+  <span class="section-num">04 / 04</span>
+  <h2>Prove it. <em>Then expand.</em></h2>
+  <p>We've chosen our first product deliberately — a large, commoditized market with clear margin inefficiencies, manageable regulatory complexity, and a provider ecosystem eager for change. We're not starting here because it's easy. We're starting here because it's the fastest path to proving the full model at scale before expanding to adjacent verticals in a multi-trillion-dollar global industry.</p>
+</section>
+
+<section class="closing" data-reveal>
+  <h2>If this is the kind of company you want to build, we're hiring.</h2>
+  <a href="careers.html">Open roles →</a>
+</section></main>
+<footer>
+  <div>
+    <span class="label">Pages</span>
+    <a href="index.html">Home</a>
+    <a href="approach.html">Approach</a>
+    <a href="about.html">About</a>
+    <a href="careers.html">Careers</a>
+    <a href="blog.html">Blog</a>
+  </div>
+  <div>
+    <span class="label">Trust</span>
+    <a href="#">Privacy</a>
+    <a href="#">Security</a>
+    <a href="#">Equal opportunity</a>
+  </div>
+  <div class="footer-signature">Soris<br>Approach · April 2026<br>San Francisco, CA</div>
+</footer>
+<script src="../shared/depth.js" defer></script>
+<script src="../shared/theme.js" defer></script>
+
+<script>
+(function () {
+  document
+    .querySelectorAll('[data-reveal]')
+    .forEach(function (el) { el.classList.add('reveal'); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in-view'); });
+  }
+})();
+</script>
+
+<script>
+/* ── Scaffold animation ─────────────────────────────────────── */
+(function () {
+  var s = document.getElementById('scaffold');
+  if (!s) return;
+  // Build after hero settles
+  setTimeout(function () { s.classList.add('is-lit'); }, 800);
+  // Fade to ambient after all 6 dots land (last dot delay 3800 + dot 700 + buffer)
+  setTimeout(function () { s.classList.add('is-faded'); }, 6800);
+})();
+</script>
+
+</body>
+</html>

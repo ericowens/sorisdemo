@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('soris:theme');
+    if (t === 'paper' || t === 'cool') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<title>Soris — About</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Figtree:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0f1418;
+  --text: #d8c5ad;
+  --text-muted: rgba(216,197,173,0.62);
+  --text-faint: rgba(216,197,173,0.36);
+  --text-fainter: rgba(216,197,173,0.16);
+  --rule: rgba(216,197,173,0.10);
+  --rule-soft: rgba(216,197,173,0.05);
+  --ember: #bd5d3f; --ember-warm: #cf6e4f;
+  --ember-soft: rgba(189,93,63,0.32);
+  --ember-glow: rgba(189,93,63,0.50);
+  --serif: 'Sorts Mill Goudy', Georgia, serif;
+  --sans: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+::selection { background: rgba(189,93,63,0.30); color: var(--text); }
+
+/* ── Nav ─────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 56px;
+  background: rgba(15,20,24,0.86);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--sans);
+}
+.nav-logo {
+  display: inline-flex; align-items: center;
+  color: var(--text);
+  text-decoration: none; line-height: 0;
+  transition: opacity 0.15s ease, color 0.32s ease;
+}
+.nav-logo svg { height: 26px; width: auto; display: block; fill: currentColor; }
+.nav-logo:hover, .nav-logo:focus-visible { opacity: 0.82; outline: none; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-link {
+  font-size: 13px; color: var(--text-muted); text-decoration: none;
+  letter-spacing: 0.01em; transition: color 0.15s;
+}
+.nav-link.active { color: var(--text); }
+.nav-link:hover, .nav-link:focus-visible { color: var(--text); outline: none; }
+.nav-cta {
+  font-size: 13px; color: var(--text); text-decoration: none;
+  border: 1px solid var(--rule); padding: 7px 16px; border-radius: 2px;
+  transition: all 0.15s;
+}
+.nav-cta:hover, .nav-cta:focus-visible { border-color: var(--text-faint); outline: none; }
+
+
+main { padding-top: 64px; }
+
+/* ── Intro ───────────────────────────────────────────────────── */
+.intro {
+  max-width: 1280px; margin: 0 auto;
+  padding: 168px 80px 144px;
+  border-bottom: 1px solid var(--rule-soft);
+  position: relative;
+}
+.intro .eyebrow {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ember); margin-bottom: 40px; display: block;
+  position: relative; z-index: 2;
+}
+.intro h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(48px, 5vw + 18px, 96px);
+  line-height: 1.04; letter-spacing: -0.018em;
+  color: var(--text); margin-bottom: 40px; max-width: 720px;
+  position: relative; z-index: 2;
+}
+.intro p {
+  font-family: var(--sans); font-size: clamp(17px, 0.6vw + 14px, 21px);
+  line-height: 1.7; color: var(--text-muted);
+  max-width: 720px;
+  position: relative; z-index: 2;
+}
+
+/* ── Orbits — fixed-position ambient backdrop on the right ─── */
+.orbits {
+  position: fixed; top: 50%;
+  width: 80vmin; height: 80vmin;
+  right: calc(80vmin / -3);
+  transform: translateY(-50%);
+  pointer-events: none; z-index: 1;
+  opacity: 0;
+  transition: opacity 1800ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+.orbits.is-visible { opacity: 1; }
+.orbits.is-fading  { opacity: 0; transition: opacity 800ms cubic-bezier(0.45, 0, 0.55, 1); }
+.orbits svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.orbit { fill: none; stroke: rgba(216,197,173,0.10); stroke-dasharray: 1 4; }
+.dot { fill: rgba(189,93,63,0.85); filter: drop-shadow(0 0 4px rgba(189,93,63,0.55)); }
+.orbit-center { fill: rgba(216,197,173,0.20); }
+
+/* ── Builds — pinned scroll, one panel at a time ─── */
+.builds-pin {
+  position: relative;
+  height: 320vh;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.builds-sticky {
+  position: sticky; top: 64px;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+.hero-panel {
+  position: absolute; inset: 0;
+  display: flex; align-items: center;
+  padding: 0 8vw;
+  overflow: hidden;
+  opacity: 0; transform: translateY(48px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.hero-panel.is-active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.hero-panel.is-past   { opacity: 0; transform: translateY(-48px); }
+.hero-panel::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at var(--gx, 70%) var(--gy, 60%), rgba(189,93,63,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at var(--gx2, 30%) var(--gy2, 40%), rgba(216,197,173,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-panel-inner { position: relative; z-index: 2; max-width: 1200px; width: 100%; }
+.hero-eyebrow {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ember); margin-bottom: 32px; display: block;
+}
+.hero-panel h2 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(48px, 5.5vw + 16px, 112px);
+  line-height: 1.02; letter-spacing: -0.02em;
+  color: var(--text); margin-bottom: 32px;
+}
+.hero-panel h2 em { font-style: italic; color: var(--ember-warm); }
+.hero-panel p {
+  font-family: var(--sans);
+  font-size: clamp(18px, 1vw + 12px, 22px);
+  line-height: 1.6; color: var(--text-muted); max-width: 680px;
+}
+
+/* Progress hairlines */
+.hero-progress {
+  position: absolute; bottom: 36px; left: 8vw; right: 8vw;
+  display: flex; gap: 12px; z-index: 5; pointer-events: none;
+}
+.hero-progress span {
+  flex: 1; height: 1px; background: var(--rule);
+  position: relative; overflow: hidden;
+}
+.hero-progress span::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--ember); box-shadow: 0 0 8px var(--ember-glow);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-progress span.is-past::after  { transform: scaleX(1); }
+.hero-progress span.is-active::after { transform: scaleX(var(--p, 0)); }
+
+/* ── Where we are ────────────────────────────────────────── */
+.location {
+  max-width: 1080px; margin: 0 auto;
+  padding: 120px 80px;
+  display: grid; grid-template-columns: 220px 1fr;
+  gap: 80px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.location-eyebrow {
+  font-family: var(--sans); font-size: 11px;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--text-faint);
+  align-self: start; padding-top: 8px;
+}
+.location-text {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(18px, 1vw + 12px, 22px);
+  line-height: 1.7; color: var(--text-muted);
+  max-width: 640px;
+}
+.location-text strong { color: var(--text); font-style: normal; font-weight: 400; }
+
+/* ── Closing ─────────────────────────────────────────────── */
+.closing {
+  max-width: 1080px; margin: 0 auto;
+  padding: 160px 80px 144px;
+}
+.closing h2 {
+  font-family: var(--serif); font-weight: 400; font-style: italic;
+  font-size: clamp(32px, 2.6vw + 14px, 52px);
+  line-height: 1.16; letter-spacing: -0.005em;
+  color: var(--text); margin-bottom: 36px; max-width: 880px;
+}
+.closing p {
+  font-family: var(--sans); font-size: 17px; line-height: 1.74;
+  color: var(--text-muted); max-width: 660px; margin-bottom: 48px;
+}
+.closing a {
+  font-family: var(--sans); font-size: 14px;
+  color: var(--ember); text-decoration: none;
+  border-bottom: 1px solid var(--ember-soft);
+  padding-bottom: 3px; letter-spacing: 0.02em;
+  transition: color 0.15s, border-color 0.15s;
+}
+.closing a:hover { color: var(--ember-warm); border-color: var(--ember); }
+
+/* ── Reveals on scroll ──────────────────────────────────── */
+.reveal { opacity: 1; transform: translateY(0); }
+body.has-reveal .reveal {
+  opacity: 0; transform: translateY(28px);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.has-reveal .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* Hero entrance */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.intro .eyebrow { animation: hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 120ms; }
+.intro h1       { animation: hero-rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 240ms; }
+.intro p        { animation: hero-rise 1000ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 480ms; }
+
+/* Footer (canonical, matches careers/approach) */
+footer {
+  padding: 80px 56px 48px;
+  border-top: 1px solid var(--rule-soft);
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px;
+  font-family: var(--sans); font-size: 12px; color: var(--text-faint);
+  max-width: 1280px; margin: 0 auto;
+}
+footer .label {
+  display: block; font-size: 10px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--text-fainter); margin-bottom: 12px;
+}
+footer a { color: var(--text-muted); text-decoration: none; display: block; margin-bottom: 6px; transition: color 0.15s; }
+footer a:hover { color: var(--text); }
+.footer-signature { font-family: var(--serif); font-style: italic; color: var(--text-muted); font-size: 14px; }
+
+@media (max-width: 1024px) { .orbits { display: none; } }
+
+@media (max-width: 1024px) {
+  .intro { padding: 120px 24px 96px; }
+  /* Mobile fallback: unpin the builds — let panels stack vertically */
+  .builds-pin { height: auto; }
+  .builds-sticky { position: relative; height: auto; overflow: visible; }
+  .hero-panel {
+    position: relative; inset: auto;
+    min-height: 80vh; padding: 96px 24px;
+    opacity: 1; transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+  .hero-panel.is-past { opacity: 1; transform: none; }
+  .hero-progress { display: none; }
+  .location { grid-template-columns: 1fr; gap: 24px; padding: 80px 24px; }
+  .closing { padding: 96px 24px 80px; }
+  footer { grid-template-columns: 1fr; padding: 56px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro .eyebrow, .intro h1, .intro p { animation: none; opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  /* Unpin builds — show all three stacked */
+  .builds-pin { height: auto; }
+  .builds-sticky { position: relative; height: auto; overflow: visible; }
+  .hero-panel {
+    position: relative; inset: auto;
+    min-height: 80vh; opacity: 1; transform: none;
+    transition: none; pointer-events: auto;
+  }
+  .hero-panel.is-past { opacity: 1; transform: none; }
+  .hero-progress { display: none; }
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo" aria-label="Soris — home">
+    <svg viewBox="0 0 487.06 187.48" role="img" aria-hidden="true" focusable="false">
+      <path d="M221.23,124.64c-2.73,0-5.2-.32-7.42-.95-2.22-.63-4.14-1.5-5.77-2.59-1.63-1.1-2.99-2.33-4.06-3.69-1.07-1.36-1.83-2.8-2.27-4.31l6.94-2.27c.73,2,2.12,3.73,4.17,5.19,2.05,1.46,4.56,2.22,7.53,2.27,3.61,0,6.44-.72,8.52-2.16,2.07-1.44,3.11-3.35,3.11-5.74,0-2.19-.9-3.98-2.7-5.37-1.8-1.39-4.19-2.45-7.16-3.18l-5.92-1.54c-2.34-.63-4.47-1.53-6.4-2.7-1.93-1.17-3.45-2.66-4.57-4.46-1.12-1.8-1.68-3.97-1.68-6.51,0-4.68,1.52-8.33,4.57-10.96,3.04-2.63,7.44-3.95,13.19-3.95,3.31,0,6.19.52,8.63,1.57,2.44,1.05,4.45,2.42,6.03,4.13,1.58,1.71,2.72,3.58,3.4,5.63l-6.94,2.34c-.83-2.19-2.24-3.96-4.24-5.3-2-1.34-4.46-2.01-7.38-2.01-3.07,0-5.49.73-7.27,2.19-1.78,1.46-2.67,3.46-2.67,5.99,0,2.15.69,3.79,2.08,4.93,1.39,1.15,3.25,2.01,5.59,2.6l5.92,1.46c4.78,1.17,8.47,3.11,11.07,5.81,2.61,2.7,3.91,5.67,3.91,8.88,0,2.78-.69,5.28-2.08,7.49-1.39,2.22-3.44,3.97-6.14,5.26-2.7,1.29-6.03,1.94-9.98,1.94Z"/>
+      <path d="M282.56,124.64c-4.97,0-9.38-1.12-13.23-3.36-3.85-2.24-6.86-5.36-9.03-9.36-2.17-4-3.25-8.58-3.25-13.74s1.08-9.73,3.25-13.71c2.17-3.97,5.15-7.09,8.95-9.36,3.8-2.27,8.19-3.4,13.16-3.4s9.36,1.13,13.16,3.4c3.8,2.27,6.77,5.38,8.92,9.36,2.14,3.97,3.22,8.54,3.22,13.71s-1.07,9.75-3.22,13.74c-2.15,4-5.11,7.12-8.88,9.36-3.78,2.24-8.13,3.36-13.05,3.36ZM282.56,118.06c3.51,0,6.6-.85,9.28-2.56,2.68-1.71,4.78-4.04,6.29-7.02,1.51-2.97,2.27-6.41,2.27-10.31s-.77-7.27-2.3-10.27c-1.54-3-3.66-5.35-6.36-7.05-2.7-1.71-5.81-2.56-9.32-2.56s-6.63.85-9.36,2.56c-2.73,1.71-4.86,4.06-6.4,7.05-1.54,3-2.3,6.42-2.3,10.27s.78,7.33,2.34,10.31c1.56,2.97,3.72,5.31,6.47,7.02,2.75,1.71,5.88,2.56,9.39,2.56Z"/>
+      <path d="M328.32,123.76v-51.17h17.25c3.41,0,6.42.67,9.03,2.01,2.61,1.34,4.65,3.19,6.14,5.56,1.49,2.36,2.23,5.11,2.23,8.22s-.79,5.8-2.38,8.19c-1.58,2.39-3.74,4.25-6.47,5.59-2.73,1.34-5.8,2.01-9.21,2.01h-9.43v19.59h-7.16ZM335.48,97.6h10.75c1.75,0,3.33-.4,4.71-1.21,1.39-.8,2.51-1.9,3.36-3.29.85-1.39,1.28-2.96,1.28-4.71,0-2.73-.95-4.95-2.85-6.65-1.9-1.71-4.36-2.56-7.38-2.56h-9.87v18.42ZM356.9,123.76l-12.13-20.91,5.7-3.8,14.55,24.71h-8.11Z"/>
+      <path d="M385.41,123.76v-51.17h7.16v51.17h-7.16Z"/>
+      <path d="M433.07,124.64c-2.73,0-5.2-.32-7.42-.95-2.22-.63-4.14-1.5-5.77-2.59-1.63-1.1-2.99-2.33-4.06-3.69-1.07-1.36-1.83-2.8-2.27-4.31l6.94-2.27c.73,2,2.12,3.73,4.17,5.19,2.05,1.46,4.56,2.22,7.53,2.27,3.61,0,6.44-.72,8.52-2.16,2.07-1.44,3.11-3.35,3.11-5.74,0-2.19-.9-3.98-2.7-5.37-1.8-1.39-4.19-2.45-7.16-3.18l-5.92-1.54c-2.34-.63-4.47-1.53-6.4-2.7-1.93-1.17-3.45-2.66-4.57-4.46-1.12-1.8-1.68-3.97-1.68-6.51,0-4.68,1.52-8.33,4.57-10.96,3.04-2.63,7.44-3.95,13.19-3.95,3.31,0,6.19.52,8.63,1.57,2.44,1.05,4.45,2.42,6.03,4.13,1.58,1.71,2.72,3.58,3.4,5.63l-6.94,2.34c-.83-2.19-2.24-3.96-4.24-5.3-2-1.34-4.46-2.01-7.38-2.01-3.07,0-5.5.73-7.27,2.19-1.78,1.46-2.67,3.46-2.67,5.99,0,2.15.69,3.79,2.08,4.93,1.39,1.15,3.25,2.01,5.59,2.6l5.92,1.46c4.78,1.17,8.47,3.11,11.07,5.81,2.61,2.7,3.91,5.67,3.91,8.88,0,2.78-.69,5.28-2.08,7.49-1.39,2.22-3.44,3.97-6.14,5.26-2.7,1.29-6.03,1.94-9.98,1.94Z"/>
+      <path d="M138.95,88.1c-3.25-2.41-7.91-1.41-9.94,2.09-4.22,7.27-11.41,17.63-18.09,24.31-19.58,19.58-42.97,28.17-63.43,28.05-1.05-.06-2.03,2.05-1.11,2.97,26.35,26.35,69.03,26.16,95.38-.19,10.93-10.93,15.24-18.93,16.54-27.5.07-.44.1-.88.08-1.32-.44-7.18-9.19-20.81-19.42-28.41Z"/>
+      <path d="M36.76,132.41c-5.01-3.96-11.13-19.78-11.13-35.41,0-37.47,30.38-67.85,67.85-67.85,1.31,0,1.48,1.31,1.26,2.03-.98,1.79-2.25,2.84-2.98,3.71-7.46,8.82-22.7,34.45-22.7,58.81,0,9.81,2.26,22.95,4.65,31.78,1.16,4.3-1.54,8.66-5.9,9.56-16.37,3.37-26.72.81-31.06-2.62Z"/>
+      <path d="M78.48,65.83c-1.5,3.68,1.39,7.68,5.34,7.32,3.39-.32,6.71-.47,9.59-.47,26.02,0,49.69,10,65.06,25.14,1.13,1.12,3.05.32,3.05-1.27,0-.01,0-.03,0-.04,0-34.11-28.22-62.06-52.01-64.74-6.16.1-22.91,14.14-31.04,34.06Z"/>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-link active">About</a>
+    <a href="approach.html" class="nav-link">Approach</a>
+    <a href="careers.html" class="nav-link">Careers</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="#" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<main>
+  <!-- Intro -->
+  <section class="intro">
+    <span class="eyebrow">About · The Team</span>
+    <h1>Built by people who've done hard things before.</h1>
+    <p>Our founding team has scaled category-defining companies in frontier AI, aerospace, autonomous vehicles, and energy. We've led billion-dollar organizations, navigated complex regulated environments, and shipped products that changed industries. We're a small group that has worked on genuinely consequential things, and now we're doing the most consequential thing yet.</p>
+    <div class="orbits" id="orbits" aria-hidden="true">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+        <path id="orbitPath1" class="orbit" d="M 260.0,200.0 C 261.6,206.3 261.4,214.9 256.7,220.7 C 252.0,226.5 241.3,232.2 231.8,234.9 C 222.4,237.6 210.0,237.5 200.0,236.9 C 190.0,236.2 180.2,234.0 171.8,230.9 C 163.4,227.8 154.9,223.6 149.6,218.4 C 144.3,213.3 140.5,206.3 140.0,200.0 C 139.5,193.7 141.8,186.2 146.4,180.4 C 151.1,174.6 159.3,168.4 168.2,165.1 C 177.1,161.8 190.0,160.2 200.0,160.9 C 210.0,161.5 220.3,165.4 228.2,169.1 C 236.1,172.7 241.9,177.6 247.3,182.7 C 252.6,187.9 258.4,193.7 260.0,200.0 Z"/>
+        <path id="orbitPath2" class="orbit" d="M 310.0,200.0 C 312.1,210.7 305.8,225.4 295.7,234.2 C 285.5,243.1 265.3,249.2 249.4,253.0 C 233.4,256.8 216.1,257.3 200.0,256.9 C 183.9,256.5 167.0,255.2 152.6,250.9 C 138.3,246.5 123.1,239.3 113.9,230.8 C 104.6,222.4 98.1,210.7 97.0,200.0 C 95.9,189.3 98.9,176.3 107.3,166.8 C 115.6,157.4 131.7,147.5 147.1,143.2 C 162.6,138.9 183.9,139.4 200.0,141.0 C 216.1,142.6 230.0,148.0 243.9,152.9 C 257.7,157.8 272.2,162.4 283.2,170.2 C 294.2,178.1 308.0,189.3 310.0,200.0 Z"/>
+        <path id="orbitPath3" class="orbit" d="M 360.9,200.0 C 359.6,215.1 340.4,232.8 324.1,244.0 C 307.8,255.2 283.9,261.5 263.2,267.3 C 242.6,273.1 222.0,277.9 200.0,278.9 C 178.0,279.9 151.9,279.1 131.1,273.3 C 110.3,267.5 88.8,256.5 75.2,244.2 C 61.7,232.0 50.7,215.1 49.6,200.0 C 48.5,184.9 55.1,165.6 68.7,153.4 C 82.4,141.3 109.6,131.6 131.5,127.1 C 153.4,122.6 178.0,125.3 200.0,126.2 C 222.0,127.1 241.6,127.8 263.6,132.3 C 285.6,136.8 315.8,141.9 332.0,153.2 C 348.2,164.5 362.3,184.9 360.9,200.0 Z"/>
+        <path id="orbitPath4" class="orbit" d="M 393.9,200.0 C 386.6,219.2 360.1,235.7 341.0,249.7 C 321.9,263.8 302.9,274.7 279.4,284.1 C 255.9,293.5 228.7,303.9 200.0,306.2 C 171.3,308.5 135.4,305.8 107.5,297.9 C 79.6,290.0 50.2,275.4 32.5,259.1 C 14.9,242.8 0.1,219.2 1.6,200.0 C 3.1,180.8 21.5,157.8 41.7,144.1 C 61.9,130.5 96.4,124.6 122.8,118.3 C 149.2,111.9 171.3,109.1 200.0,106.0 C 228.7,102.9 263.9,94.9 294.7,99.7 C 325.5,104.5 368.3,118.1 384.8,134.8 C 401.3,151.5 401.3,180.8 393.9,200.0 Z"/>
+        <circle class="dot" r="3">
+          <animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbitPath1"/></animateMotion>
+        </circle>
+        <circle class="dot" r="2.6">
+          <animateMotion dur="22s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath href="#orbitPath2"/></animateMotion>
+        </circle>
+        <circle class="dot" r="2.4">
+          <animateMotion dur="30s" repeatCount="indefinite"><mpath href="#orbitPath3"/></animateMotion>
+        </circle>
+        <circle class="dot" r="2.2">
+          <animateMotion dur="42s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"><mpath href="#orbitPath4"/></animateMotion>
+        </circle>
+        <circle class="orbit-center" cx="200" cy="200" r="2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Build panels — pinned scroll, advance one at a time -->
+  <section class="builds-pin" id="buildsPin">
+    <div class="builds-sticky">
+      <article class="hero-panel is-active" data-panel="0" style="--gx: 70%; --gy: 60%; --gx2: 20%; --gy2: 30%;">
+        <div class="hero-panel-inner">
+          <span class="hero-eyebrow">01 — The model layer</span>
+          <h2>We build the <em>models</em>.</h2>
+          <p>Domain-specific AI trained on our category from day one. Every interaction, every resolved case, every operational decision makes the model more accurate. Scale begets advantage.</p>
+        </div>
+      </article>
+
+      <article class="hero-panel" data-panel="1" style="--gx: 30%; --gy: 40%; --gx2: 70%; --gy2: 70%;">
+        <div class="hero-panel-inner">
+          <span class="hero-eyebrow">02 — The operations layer</span>
+          <h2>We build the <em>operations</em>.</h2>
+          <p>No third-party processors. No legacy constraints. No middlemen extracting margin at each layer. The result is a system that can resolve member needs in near-real time, at costs no incumbent can structurally replicate.</p>
+        </div>
+      </article>
+
+      <article class="hero-panel" data-panel="2" style="--gx: 80%; --gy: 30%; --gx2: 20%; --gy2: 70%;">
+        <div class="hero-panel-inner">
+          <span class="hero-eyebrow">03 — The member layer</span>
+          <h2>We build the <em>experience</em>.</h2>
+          <p>Speed, transparency, and genuine value for the member aren't differentiators for us. They're the constraint every other decision is optimized against.</p>
+        </div>
+      </article>
+
+      <div class="hero-progress" id="buildsProgress" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Where we are -->
+  <section class="location">
+    <div class="location-eyebrow">Where we are</div>
+    <div class="location-text">
+      <strong>San Francisco, founded 2023.</strong> The full team operates from the Bay Area, with regular access to advisors, investors, and customers across regulated industries. We hire engineers and operators where they are — most of the team is in San Francisco; the rest are within a flight of it.
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing">
+    <h2>A small group. The most consequential thing yet.</h2>
+    <p>We're hiring the people who'll build the rest of this with us. The roles are real, the bar is the bar, and you'd be working directly with the founders from day one.</p>
+    <a href="careers.html">Explore all open roles →</a>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <span class="label">Pages</span>
+    <a href="index.html">Home</a>
+    <a href="approach.html">Approach</a>
+    <a href="index.html">About</a>
+    <a href="careers.html">Careers</a>
+    <a href="blog.html">Blog</a>
+  </div>
+  <div>
+    <span class="label">Trust</span>
+    <a href="#">Privacy</a>
+    <a href="#">Security</a>
+    <a href="#">Equal opportunity</a>
+  </div>
+  <div class="footer-signature">
+    Soris<br>About · April 2026<br>San Francisco, CA
+  </div>
+</footer>
+
+<script src="../shared/depth.js" defer></script>
+<script src="../shared/theme.js" defer></script>
+
+<script>
+/* ── Reveals on scroll ─────────────────────────────────────── */
+(function () {
+  // Note: hero-panels are controlled by the pin script, not the reveal observer
+  document
+    .querySelectorAll('.location-eyebrow, .location-text, .closing h2, .closing p, .closing a')
+    .forEach(function (el) { el.classList.add('reveal'); });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in-view'); });
+  }
+})();
+</script>
+
+<script>
+/* ── Orbits — reveal after hero settles, fade as hero leaves viewport ── */
+(function () {
+  var el = document.getElementById('orbits');
+  var hero = document.querySelector('.intro');
+  if (!el || !hero) return;
+
+  setTimeout(function () { el.classList.add('is-visible'); }, 700);
+
+  var ticking = false;
+  function update() {
+    var heroBottom = hero.getBoundingClientRect().bottom;
+    var viewportH = window.innerHeight;
+    // Begin fading once the hero bottom drops below 30% of viewport height
+    var t = Math.min(1, Math.max(0, 1 - (heroBottom / (viewportH * 0.3))));
+    el.classList.toggle('is-fading', t > 0.5);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<script>
+/* ── Builds pinned scroll — Microsoft AI-style panel advance ────── */
+(function () {
+  var pin = document.getElementById('buildsPin');
+  if (!pin) return;
+  var panels = pin.querySelectorAll('.hero-panel');
+  var progSpans = document.querySelectorAll('#buildsProgress span');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = matchMedia('(max-width: 1024px)').matches;
+  if (reduce || mobile) return;
+
+  // Each panel gets equal share of the pinned scroll height.
+  // Within each share, the first ~75% holds the panel; the last
+  // ~25% transitions to the next.
+  var ticking = false;
+
+  function update() {
+    var rect = pin.getBoundingClientRect();
+    var pinH = pin.offsetHeight - window.innerHeight;
+    if (pinH <= 0) return;
+    var scrolled = -rect.top;
+    var progress = Math.min(1, Math.max(0, scrolled / pinH));
+
+    var n = panels.length;
+    var stop = progress * n;                // 0..n
+    var idx = Math.min(n - 1, Math.floor(stop));
+    var localT = stop - idx;                // 0..1 within current stop
+
+    panels.forEach(function (p, i) {
+      p.classList.toggle('is-active', i === idx);
+      p.classList.toggle('is-past', i < idx);
+    });
+
+    // Progress hairlines
+    progSpans.forEach(function (s, i) {
+      s.classList.toggle('is-past', i < idx);
+      s.classList.toggle('is-active', i === idx);
+      if (i === idx) s.style.setProperty('--p', localT.toFixed(3));
+      else if (i < idx) s.style.setProperty('--p', '1');
+      else s.style.setProperty('--p', '0');
+    });
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+</body>
+</html>
